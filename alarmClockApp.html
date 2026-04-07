@@ -1,0 +1,74 @@
+<template>
+    <div class="alarm-card">
+        <h1>Alarm Clock</h1>
+        <img src={clockImageUrl} alt="Clock Image" height="200" width="200" class="image" />
+
+        <h2>{CurrentTime}</h2>
+
+        <div class="slds-grid slds-gutters">
+            <!-- Hours -->
+
+             </c-clockdrop-Down><!-- if capital letter encounter convert it into - -->
+            <div class="slds-col">
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="select-hour">Hour</label>
+                    <div class="slds-form-element__control">
+                        <select class="slds-select" id="select-hour" onchange={handleHourChange}>
+                            <option value="">Select…</option>
+                            <template for:each={hours} for:item="hour">
+                                <option key={hour} value={hour}>{hour}</option>
+                            </template>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minutes -->
+             
+            <div class="slds-col">
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="select-minute">Minute</label>
+                    <div class="slds-form-element__control">
+                        <select class="slds-select" id="select-minute" onchange={handleMinuteChange}>
+                            <option value="">Select…</option>
+                            <template for:each={minutes} for:item="minute">
+                                <option key={minute} value={minute}>{minute}</option>
+                            </template>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AM/PM -->
+            <div class="slds-col">
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="select-ampm">AM/PM</label>
+                    <div class="slds-form-element__control">
+                        <select class="slds-select" id="select-ampm" onchange={handleAmPmChange}>
+                            <option value="">Select…</option>
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <template if:false={alarmSet}>
+            <button class="slds-button slds-button_neutral slds-button_stretch" onclick={setAlarm}>
+                Set Alarm
+            </button>
+        </template>
+        
+        <template if:true={alarmSet}>
+            <button class="slds-button slds-button_neutral slds-button_stretch" onclick={ClearAlarm}>
+                Clear Alarm
+            </button>
+        </template>
+
+        <template if:true={alarmSet}>
+            <p>Alarm set for {alarmTime}</p>
+        </template>
+
+    </div>
+</template>
